@@ -3,13 +3,30 @@
 *@
 @model List<HotelBooking> 
 
-    <ul>
+<table class="table-active table-bordered table-hover d-md-table d-xxl-table">
+    <thead >
+        <tr>
+            <th></th>
+            <th>Booking ID</th>
+            <th>Guest Name</th>
+            <th>Room Number</th>
+          
+        </tr>
+    </thead>
+    <tbody>
+        @{int i = 1;}
     @foreach (var booking in Model)
     {
-        <li> 
-            Booking ID: @booking.Id; Guest Name: @booking.GuestName; Room Number: @booking.RoomNumber
-        </li>
+		
+        <tr align="center">
+            <td>@i</td>
+            <td>@booking.Id</td>
+            <td>@booking.GuestName</td>
+            <td>@booking.RoomNumber</td>
+        </tr>
+			i++;
     }
-    </ul>
+    </tbody>
+</table>
 
 

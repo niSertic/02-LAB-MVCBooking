@@ -20,6 +20,8 @@ namespace MVCBooking.Controllers
 
         public IActionResult CreateBooking(HotelBooking booking)
         {
+            
+            booking.Id = bookings.Count > 0 ? bookings.Max(b => b.Id) + 1 : 1;
             bookings.Add(booking);
             return RedirectToAction("Index");
         }
